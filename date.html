@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff0f6">
+<title>For Neha 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#f18ab0;
+  --rose:#d65389;
+  --dark:#81445f;
+  --cream:#fffdf9;
+}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+html {
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
+body {
+  min-height:100svh;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 12% 15%,#ffd5e6 0%,transparent 48%),
+    radial-gradient(ellipse at 88% 80%,#ffd9e9 0%,transparent 48%),
+    linear-gradient(135deg,#fff9fb,#ffedf4 50%,#fff7fa);
+  background-attachment:fixed;
+}
+button,input {font:inherit}
+.hidden {display:none!important}
+
+/* BACKGROUND ATMOSPHERE */
+
+#ambient {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.ambient-item {
+  position:absolute;
+  bottom:-60px;
+  left:var(--left);
+  font-size:var(--size);
+  opacity:0;
+  filter:blur(var(--blur));
+  animation:ambientRise var(--duration) linear forwards;
+  will-change:transform,opacity;
+  transform:translate3d(0,0,0);
+}
+@keyframes ambientRise {
+  0% {
+    opacity:0;
+    transform:translate3d(0,0,0) rotate(0deg) scale(.75);
+  }
+  15% {opacity:var(--opacity)}
+  50% {
+    transform:translate3d(var(--drift),-55vh,0) rotate(120deg) scale(1);
+  }
+  85% {opacity:var(--opacity)}
+  100% {
+    opacity:0;
+    transform:translate3d(calc(var(--drift) * -.45),-115vh,0) rotate(260deg) scale(.85);
+  }
+}
+
+/* SCREEN AND CARD */
+
+.screen {
+  min-height:100svh;
+  padding:24px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:1;
+  transition:opacity .5s ease, transform .5s ease;
+}
+.screen.fade-out {
+  opacity:0;
+  transform:translate3d(0,-12px,0) scale(.98);
+  pointer-events:none;
+}
+.card {
+  width:min(100%,560px);
+  padding:34px 24px;
+  background:rgba(255,255,255,.84);
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:28px;
+  box-shadow:0 20px 60px rgba(173,84,115,.12);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  text-align:center;
+  position:relative;
+  z-index:2;
+  animation:cardEnter .8s cubic-bezier(.18,.82,.25,1) both;
+}
+@keyframes cardEnter {
+  from {opacity:0;transform:translate3d(0,22px,0) scale(.97)}
+  to {opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.eyebrow {
+  color:#d58ba7;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:14px;
+}
+h1 {
+  font-family:'Playfair Display',serif;
+  color:#c25280;
+  font-size:clamp(30px,7.5vw,44px);
+  line-height:1.25;
+  margin:12px 0;
+}
+.subtitle {
+  font-size:14px;
+  color:#987287;
+  line-height:1.85;
+}
+.script {
+  font-family:'Great Vibes',cursive;
+  color:#ce5d8a;
+  font-size:38px;
+}
+footer {
+  color:#bd91a5;
+  font-size:11px;
+  margin-top:22px;
+}
+
+/* INTRO */
+
+.intro-card {padding:40px 22px}
+.intro-icon {
+  font-size:40px;
+  margin-bottom:14px;
+  display:inline-block;
+  animation:softGlow 3s ease-in-out infinite alternate;
+}
+@keyframes softGlow {
+  from {transform:scale(.95) translateY(0);filter:drop-shadow(0 0 4px #f8b3ce)}
+  to {transform:scale(1.06) translateY(-3px);filter:drop-shadow(0 0 14px #e979a8)}
+}
+
+/* ENVELOPE: LAYERED 3D DESIGN (GLITCH-FREE) */
+
+.envelope-button {
+  display:block;
+  margin:36px auto 10px;
+  border:0;
+  background:none;
+  cursor:pointer;
+  perspective:1000px;
+  position:relative;
+  padding:12px;
+  outline:none;
+}
+.envelope {
+  position:relative;
+  width:210px;
+  height:142px;
+  margin:auto;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 15px 20px rgba(189,102,138,.22));
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.envelope-button:hover .envelope,
+.envelope-button:active .envelope {
+  transform:translateY(-4px) rotate(-1deg);
+}
+.env-back {
+  position:absolute;
+  inset:0;
+  border-radius:9px;
+  background:linear-gradient(145deg,#f5b5cb,#e991b0);
+  z-index:1;
+}
+.env-paper {
+  position:absolute;
+  width:178px;
+  height:122px;
+  left:16px;
+  bottom:7px;
+  background:linear-gradient(145deg,#fffefa,#fff5f8);
+  border:1px solid #f7e1e8;
+  border-radius:7px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Great Vibes',cursive;
+  font-size:29px;
+  color:#d15c8b;
+  box-shadow:0 3px 12px #a44f701a;
+  z-index:2;
+  transform:translate3d(0,0,0);
+  transition:transform 1s cubic-bezier(.22,.8,.25,1);
+  will-change:transform;
+}
+.env-left,.env-right,.env-bottom {
+  position:absolute;
+  inset:0;
+  z-index:4;
+  border-radius:8px;
+  pointer-events:none;
+}
+.env-left {
+  background:linear-gradient(120deg,#f8c4d6,#eea7c0);
+  clip-path:polygon(0 0,51% 50%,0 100%);
+}
+.env-right {
+  background:linear-gradient(240deg,#f9c9da,#eaa0ba);
+  clip-path:polygon(100% 0,49% 50%,100% 100%);
+}
+.env-bottom {
+  background:linear-gradient(0deg,#f5b1c9,#f8c4d6);
+  clip-path:polygon(0 100%,50% 45%,100% 100%);
+}
+.env-flap {
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:75%;
+  background:linear-gradient(160deg,#f5b1c9,#e98dad);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transform:rotateX(0deg);
+  transition:transform .75s cubic-bezier(.35,.05,.25,1), z-index 0s .32s;
+  z-index:6;
+  backface-visibility:hidden;
+  will-change:transform;
+}
+.env-seal {
+  position:absolute;
+  z-index:7;
+  left:50%;
+  top:52%;
+  transform:translate(-50%,-50%);
+  font-size:28px;
+  filter:drop-shadow(0 3px 4px #a94c7133);
+  transition:opacity .3s ease, transform .35s ease;
+}
+.envelope-button.opening .env-flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+.envelope-button.opening .env-seal {
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.4);
+}
+.envelope-button.opening .env-paper {
+  transform:translate3d(0,-92px,0);
+  transition-delay:.32s;
+}
+.envelope-button.opening .envelope {
+  transform:translateY(14px);
+}
+.open-label {
+  display:block;
+  color:#ce668f;
+  font-size:13px;
+  font-weight:600;
+  margin-top:18px;
+  transition:opacity .3s;
+}
+.tap-note {
+  font-size:11px;
+  color:#bd91a5;
+  margin-top:6px;
+}
+
+/* LETTER */
+
+.letter-card {
+  text-align:left;
+  padding:34px 24px;
+  border:1px solid #f4dce3;
+  border-radius:16px;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 30px,
+      #f1e4e7 31px
+    ),
+    #fffdf9;
+  box-shadow:0 22px 65px rgba(166,92,121,.15);
+  position:relative;
+  overflow:hidden;
+}
+.letter-card:before {
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:16px;
+  border-left:1px solid #f0cbd5;
+}
+.letter-card:after {
+  content:"✧";
+  position:absolute;
+  right:18px;
+  top:10px;
+  color:#e4a0ba;
+  font-size:24px;
+}
+.letter-heading {
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(36px,9vw,43px);
+  color:#ca5a85;
+  margin-bottom:24px;
+  line-height:1.2;
+}
+.letter-text {
+  position:relative;
+  padding-left:10px;
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  line-height:1.95;
+  color:#78596c;
+  white-space:pre-line;
+}
+.letter-divider {
+  text-align:center;
+  padding:26px 0 22px;
+  font-size:22px;
+}
+.question {
+  text-align:center;
+  border-top:1px dashed #eac2d0;
+  padding:26px 4px 6px;
+}
+.question h2 {
+  font-family:'Playfair Display',serif;
+  color:#c04f7f;
+  font-size:clamp(22px,5.8vw,28px);
+  line-height:1.45;
+}
+.question p {
+  color:#a27b8d;
+  font-size:13px;
+  line-height:1.75;
+  margin-top:10px;
+}
+
+/* YES AND RUNAWAY NO */
+
+.buttons {
+  height:145px;
+  width:100%;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:20px;
+  margin-top:14px;
+  overflow:visible;
+  touch-action:manipulation;
+}
+.choice {
+  border:0;
+  border-radius:50px;
+  padding:14px 30px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(215,123,159,.22);
+  white-space:nowrap;
+  user-select:none;
+}
+.yes {
+  color:white;
+  background:linear-gradient(135deg,#ffa4c3,#e95791);
+  z-index:2;
+  position:relative;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s;
+}
+.yes:hover,
+.yes:active {
+  transform:translateY(-3px) scale(1.06);
+  box-shadow:0 12px 28px #e9579155;
+}
+.no {
+  position:absolute;
+  left:calc(50% - 45px);
+  top:82px;
+  background:#fff0f5;
+  color:#ce638c;
+  border:1px solid #f5c8d8;
+  z-index:5;
+  will-change:left,top,transform;
+  transition:
+    left .32s cubic-bezier(.22,.85,.32,1),
+    top .32s cubic-bezier(.22,.85,.32,1),
+    transform .32s cubic-bezier(.22,.85,.32,1);
+}
+.hint {
+  text-align:center;
+  font-size:12px;
+  font-weight:500;
+  color:#bc829b;
+  margin-top:12px;
+  min-height:22px;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.hint.pop {
+  animation:hintPop .35s cubic-bezier(.2,.85,.3,1);
+}
+@keyframes hintPop {
+  0% {opacity:.3;transform:translateY(4px) scale(.96)}
+  100% {opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* FLOATING NO BUBBLES */
+
+.no-bubble {
+  position:fixed;
+  bottom:-70px;
+  left:var(--start);
+  z-index:30;
+  pointer-events:none;
+  max-width:86vw;
+  padding:11px 18px;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:30px;
+  background:rgba(255,246,250,.92);
+  color:#c45382;
+  font-size:13px;
+  font-weight:600;
+  text-align:center;
+  box-shadow:0 10px 28px rgba(203,103,146,.18);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  animation:bubbleRise var(--time) cubic-bezier(.18,.6,.28,1) forwards;
+  will-change:transform,opacity;
+}
+.no-bubble:after {
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  bottom:-5px;
+  left:24px;
+  border-radius:50%;
+  background:rgba(255,246,250,.92);
+  border:1px solid rgba(255,255,255,.92);
+}
+@keyframes bubbleRise {
+  0% {
+    opacity:0;
+    transform:translate3d(-50%,0,0) scale(.7) rotate(-4deg);
+  }
+  12% {opacity:1}
+  45% {
+    transform:translate3d(calc(-50% + var(--sway)),-42vh,0) scale(1) rotate(2deg);
+  }
+  82% {opacity:.95}
+  100% {
+    opacity:0;
+    transform:translate3d(calc(-50% - var(--sway) * .35),-95vh,0) scale(.92) rotate(-3deg);
+  }
+}
+
+/* YES PAGE */
+
+.heart-main {
+  font-size:clamp(68px,18vw,86px);
+  display:inline-block;
+  animation:heartbeat 1.8s ease-in-out infinite;
+  filter:drop-shadow(0 8px 15px #e97aa655);
+}
+@keyframes heartbeat {
+  0%,100% {transform:scale(1)}
+  15% {transform:scale(1.13)}
+  28% {transform:scale(1)}
+  43% {transform:scale(1.09)}
+  58% {transform:scale(1)}
+}
+.romantic-text {
+  font-size:14px;
+  line-height:1.9;
+  color:#93677d;
+  margin:18px 0;
+}
+.date-idea {
+  text-align:left;
+  padding:22px;
+  margin:22px 0;
+  border-radius:22px;
+  background:linear-gradient(135deg,#fff0f6,#fff9fb);
+  border:1px solid #f5d1df;
+}
+.date-idea h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,5.2vw,23px);
+  text-align:center;
+  color:#c25280;
+  margin-bottom:15px;
+}
+.date-idea p {
+  color:#89697b;
+  font-size:13.5px;
+  line-height:1.9;
+}
+.river-icon {
+  text-align:center;
+  font-size:36px;
+  margin-bottom:12px;
+}
+.date-box {
+  padding:22px 18px;
+  border-radius:21px;
+  background:#fff0f5;
+  border:1px solid #f4cede;
+}
+.date-box h2 {
+  font-family:'Playfair Display',serif;
+  color:#c25280;
+  font-size:23px;
+}
+.date-box p {
+  font-size:12.5px;
+  color:#9a7689;
+  margin-top:8px;
+}
+.date-input {
+  width:100%;
+  padding:14px;
+  margin:16px 0;
+  background:white;
+  border:1px solid #eebbd0;
+  border-radius:12px;
+  color:#85536d;
+  font-size:15px;
+  outline:none;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.confirm {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:40px;
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  background:linear-gradient(135deg,#ff9fc0,#e95690);
+  cursor:pointer;
+  box-shadow:0 8px 20px #e9569033;
+  transition:transform .25s,box-shadow .25s;
+}
+.confirm:hover,
+.confirm:active {
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px #e956904d;
+}
+.final-message {
+  margin-top:22px;
+  padding:24px 18px;
+  background:#fff0f5;
+  border-radius:22px;
+  animation:cardEnter .7s ease both;
+}
+.final-message h2 {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:#c25280;
+}
+.final-message p {
+  font-size:14px;
+  line-height:1.85;
+  color:#90667c;
+  margin-top:14px;
+}
+.signature {
+  font-family:'Great Vibes',cursive;
+  font-size:35px;
+  color:#d05b89;
+  margin-top:18px;
+}
+
+/* CELEBRATION PARTICLES */
+
+.particle {
+  position:fixed;
+  z-index:40;
+  pointer-events:none;
+  font-size:22px;
+  animation:burst 1.9s cubic-bezier(.15,.7,.3,1) forwards;
+  will-change:transform,opacity;
+}
+@keyframes burst {
+  0% {
+    opacity:0;
+    transform:translate3d(-50%,-50%,0) scale(.3);
+  }
+  12% {opacity:1}
+  100% {
+    opacity:0;
+    transform:translate3d(calc(-50% + var(--x)),calc(-50% + var(--y)),0) scale(1.25) rotate(180deg);
+  }
+}
+
+/* RESPONSIVE */
+
+@media(min-width:520px) {
+  .buttons {
+    height:130px;
+    align-items:center;
+    padding-top:0;
+  }
+  .no {
+    left:calc(50% + 56px);
+    top:40px;
+  }
+}
+
+@media(max-width:420px) {
+  .screen {padding:16px 10px}
+  .card {padding:28px 16px; border-radius:24px}
+  .letter-card {padding:28px 16px}
+  .letter-text {font-size:13.5px; line-height:1.92; padding-left:8px}
+  .letter-card:before {left:12px}
+  .question h2 {font-size:22px}
+  .choice {padding:13px 26px; font-size:14.5px}
+  .date-idea {padding:18px 16px}
+  .envelope {transform:scale(.92)}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="ambient"></div>
+
+<!-- INTRO -->
+
+<section class="screen" id="intro">
+<div class="card intro-card">
+
+  <div class="intro-icon">🌸 ✨ 🌸</div>
+  <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+
+  <h1>Hey Neha! 💗</h1>
+
+  <p class="subtitle">
+    There's something I've wanted to tell you
+    for quite a while...
+    <br><br>
+    And honestly, I've been a little nervous about it. 🙈
+    <br><br>
+    So, instead of just saying it,
+    I thought I'd do something a little different.
+    <br><br>
+    <strong style="color:#d65389">
+      Please open this little envelope. 💌
+    </strong>
+  </p>
+
+  <button class="envelope-button" id="openEnvelope" aria-label="Open envelope">
+    <div class="envelope">
+      <div class="env-back"></div>
+      <div class="env-paper">For Neha...</div>
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-bottom"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">💗</div>
+    </div>
+    <span class="open-label">Tap to open your letter 💌</span>
+  </button>
+
+  <p class="tap-note">A little surprise is waiting inside... 🥹</p>
+  <footer>Made with courage and a little too much affection. 💕</footer>
+</div>
+</section>
+
+<!-- LETTER -->
+
+<section class="screen hidden" id="letterScreen">
+<div class="card letter-card">
+
+  <div class="letter-heading">A little story for you... 💌</div>
+
+  <div class="letter-text">Hey! ❤️
+
+So, I thought I'd tell you a little about why I made this website.
+
+We were classmates at North Calcutta Polytechnic, but somehow, we never really got the chance to connect or know each other beyond that. After graduating in 2023, we lost touch, but honestly, I'd sometimes think about reaching out to you. I just never gathered the courage to do so.
+
+Recently, when we got connected again on Instagram and started talking a little, I thought maybe this was the right time to finally take that step.
+
+I've actually been working on this website for the last three to four months because I wanted to ask you something in a slightly different way rather than just sending a random message.
+
+And well, since we've already talked a little, I guess there's no point in keeping you waiting any longer!
+
+**Would you like to go on a date with me sometime?**
+
+Nothing complicated or overly serious. Just a chance for us to meet, have a nice conversation, get to know each other better, and see how things go.
+
+No pressure at all. I'd genuinely love to take you out if you're comfortable with the idea.
+
+So, that's it. This is what the website, all the effort, and my slightly delayed courage were actually about.......
+                                          So, here I am, finally asking! 😂❤️</div>
+
+  <div class="letter-divider">🌷 · · · 💗 · · · 🌷</div>
+
+  <div class="question">
+    <div style="font-size:40px">🥹💗</div>
+
+    <h2>So, Neha...<br>Would you like to go on a date with me?</h2>
+
+    <p>
+      No pressure. Just a little question from someone
+      who would genuinely love to know you better. ❤️
+    </p>
+
+    <div class="buttons" id="buttonArea">
+      <button class="choice yes" id="yesBtn">YES! 💖</button>
+      <button class="choice no" id="noBtn">NO 🙈</button>
+    </div>
+
+    <div class="hint" id="hint">
+      I'm a little nervous waiting for your answer... 🥺
+    </div>
+  </div>
+
+  <footer>Some things are worth gathering the courage for. 💗</footer>
+</div>
+</section>
+
+<!-- YES PAGE -->
+
+<section class="screen hidden" id="yesScreen">
+<div class="card">
+
+  <div class="heart-main">💗</div>
+  <div class="eyebrow">THE BEST SURPRISE EVER</div>
+  <h1>You said YES?! 🥹</h1>
+
+  <p class="subtitle">
+    Wait... YOU ACTUALLY SAID YES?! 😭💖
+    <br>Neha, you just made my day!
+  </p>
+
+  <div class="romantic-text">
+    Honestly, I was a little nervous asking you this.
+    But thank you for saying yes. 🥺
+
+    <br><br>
+
+    I genuinely look forward to spending some
+    quality time with you.
+
+    <br><br>
+
+    We can talk about everything and nothing,
+    laugh at silly things, explore somewhere nice
+    and hopefully create a memory worth smiling about.
+
+    <br><br>
+
+    I don't know exactly how our little date
+    will turn out, but I'm really happy
+    that we're going to give it a chance.
+
+    <br><br>
+
+    <strong>Thank you for making me smile like this. 🥹💗</strong>
+  </div>
+
+  <div class="date-idea">
+    <div class="river-icon">🌅 ☕ 🌊</div>
+    <h2>Can I tell you my little date idea? 💕</h2>
+    <p>
+      And honestly, if we ever get to plan that date, I don't want anything extravagant or fancy. I'd rather have something simple but meaningful. Imagine the two of us sitting by the Ganges, somewhere along the ghats, with two cups of tea, having endless conversations, laughing, sharing stories, and just spending some quality time together.
+
+      <br><br>
+
+      No fancy restaurants, no elaborate plans, just the two of us enjoying each other's company and letting the conversations flow naturally.
+
+      <br><br>
+
+      Honestly, that would be the most beautiful date I could ask for. And if we ever manage to fix a day for it, that's exactly how I'd love to spend that time with you. ❤️
+    </p>
+  </div>
+
+  <div class="date-box" id="dateBox">
+    <h2>So, when are we going? 🌷</h2>
+    <p>Pick a day that works for you!</p>
+    <input type="date" class="date-input" id="dateInput">
+    <button class="confirm" id="confirmDate">
+      Let's make it happen! 💞
+    </button>
+    <p id="dateHint"></p>
+  </div>
+
+  <div class="final-message hidden" id="finalMessage">
+    <div style="font-size:54px">😭💗🌸</div>
+    <h2>IT'S A DATE!!</h2>
+    <p id="chosenDate"></p>
+    <p>
+      Neha, thank you for giving me something
+      special to look forward to.
+
+      <br><br>
+
+      Here's to two cups of tea, beautiful conversations,
+      random laughter and memories we'll hopefully
+      smile about for a long time.
+
+      <br><br>
+
+      I'm genuinely looking forward to it.
+
+      <br><br>
+      <strong>See you soon! 🥹💖</strong>
+    </p>
+    <div class="signature">With a big smile 💗</div>
+  </div>
+
+  <footer>A little beginning, perhaps a beautiful memory. 🌸</footer>
+</div>
+</section>
+
+<script>
+
+/* AMBIENT BACKGROUND */
+
+const ambient = document.getElementById("ambient");
+const decorations = ["🌸","💗","♡","✨","💕","🦋","✧","🌷"];
+
+function createAmbient(){
+  const el = document.createElement("span");
+  el.className = "ambient-item";
+  el.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+
+  el.style.setProperty("--left", (Math.random() * 94 + 2) + "vw");
+  el.style.setProperty("--size", (12 + Math.random() * 16) + "px");
+  el.style.setProperty("--duration", (12 + Math.random() * 9) + "s");
+  el.style.setProperty("--opacity", (0.28 + Math.random() * 0.32).toFixed(2));
+  el.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
+  el.style.setProperty("--blur", Math.random() > 0.85 ? "1px" : "0px");
+
+  ambient.appendChild(el);
+  setTimeout(() => el.remove(), 22000);
+}
+
+for(let i = 0; i < 10; i++){
+  setTimeout(createAmbient, i * 600);
+}
+setInterval(createAmbient, 950);
+
+
+/* ENVELOPE */
+
+let envelopeOpened = false;
+
+document.getElementById("openEnvelope").addEventListener("click", function(){
+  if(envelopeOpened) return;
+  envelopeOpened = true;
+
+  this.classList.add("opening");
+  this.querySelector(".open-label").textContent = "Opening your little surprise... 💗";
+
+  setTimeout(() => {
+    const intro = document.getElementById("intro");
+    intro.classList.add("fade-out");
+    setTimeout(() => {
+      intro.classList.add("hidden");
+      const letter = document.getElementById("letterScreen");
+      letter.classList.remove("hidden");
+      window.scrollTo({top: 0, behavior: "instant"});
+    }, 450);
+  }, 1350);
+});
+
+
+/* UNIQUE NON-REPEATING MESSAGE QUEUE */
+
+function shuffle(arr){
+  const copy = [...arr];
+  for(let i = copy.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const allMessages = [
+  "Are you really sure, Neha? 🥺💗",
+  "Two cups of tea by the ghats? ☕🌊",
+  "Pretty please with a cherry on top? 🍒🥹",
+  "Even the universe is rooting for us! ✨",
+  "I promise I'm great company! 😊🌸",
+  "Don't break my tiny brave heart! 🙈💕",
+  "One little chance? That's all I ask! 🌷",
+  "Think about the sunset & tea... 🌅☕",
+  "Hehe, I worked 4 months on this! 😅💗",
+  "Say yes and make my whole year? 💖",
+  "What if it turns out to be lovely? 🦋",
+  "No pressure, just lots of hope! 🥺💞",
+  "Okay wait... try clicking YES once? 👀",
+  "My heart is doing little backflips! 💓",
+  "Just one evening of good conversations? ✨",
+  "Oops! That button is feeling shy too! 😂",
+  "You'd seriously make me smile so big! 🥹",
+  "A little YES looks so good on you! 💗"
+];
+
+let messageQueue = [];
+let lastMessage = "";
+
+function getNextUniqueMessage(){
+  if(messageQueue.length === 0){
+    messageQueue = shuffle(allMessages);
+    // Guarantee the first item of the new cycle isn't the same as the last shown
+    if(messageQueue[0] === lastMessage && messageQueue.length > 1){
+      const swapIdx = 1 + Math.floor(Math.random() * (messageQueue.length - 1));
+      [messageQueue[0], messageQueue[swapIdx]] = [messageQueue[swapIdx], messageQueue[0]];
+    }
+  }
+  const msg = messageQueue.shift();
+  lastMessage = msg;
+  return msg;
+}
+
+
+/* FLOATING BUBBLE WHEN NO IS PRESSED */
+
+function createNoBubble(text){
+  const el = document.createElement("div");
+  el.className = "no-bubble";
+  el.textContent = text;
+
+  // Keep centered-safe on mobile screens so it never cuts off edges
+  const startPercent = Math.floor(Math.random() * 44) + 28;
+  el.style.setProperty("--start", startPercent + "vw");
+  el.style.setProperty("--time", (4.2 + Math.random() * 1.2) + "s");
+  el.style.setProperty("--sway", (Math.random() * 60 - 30) + "px");
+
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 5800);
+}
+
+
+/* RUNAWAY NO BUTTON */
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const area = document.getElementById("buttonArea");
+const hint = document.getElementById("hint");
+
+let lastEscape = 0;
+
+function moveNoButton(){
+  const rect = area.getBoundingClientRect();
+  const yesRect = yesBtn.getBoundingClientRect();
+  const buttonW = noBtn.offsetWidth;
+  const buttonH = noBtn.offsetHeight;
+
+  const pad = 6;
+  const maxX = Math.max(pad, rect.width - buttonW - pad);
+  const maxY = Math.max(pad, rect.height - buttonH - pad);
+
+  let x = pad;
+  let y = pad;
+
+  for(let i = 0; i < 20; i++){
+    const candidateX = pad + Math.random() * (maxX - pad);
+    const candidateY = pad + Math.random() * (maxY - pad);
+
+    const proposed = {
+      left: rect.left + candidateX,
+      right: rect.left + candidateX + buttonW,
+      top: rect.top + candidateY,
+      bottom: rect.top + candidateY + buttonH
+    };
+
+    const overlapsYes = !(
+      proposed.right < yesRect.left - 12 ||
+      proposed.left > yesRect.right + 12 ||
+      proposed.bottom < yesRect.top - 10 ||
+      proposed.top > yesRect.bottom + 10
+    );
+
+    if(!overlapsYes){
+      x = candidateX;
+      y = candidateY;
+      break;
+    }
+    x = candidateX;
+    y = candidateY;
+  }
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transform = `rotate(${(Math.random() * 14 - 7).toFixed(1)}deg)`;
+}
+
+function triggerNoResponse(){
+  const now = performance.now();
+  if(now - lastEscape < 180) return;
+  lastEscape = now;
+
+  const uniqueMsg = getNextUniqueMessage();
+
+  // Update hint below buttons with a gentle pop animation
+  hint.textContent = uniqueMsg;
+  hint.classList.remove("pop");
+  void hint.offsetWidth;
+  hint.classList.add("pop");
+
+  // Show floating bubble
+  createNoBubble(uniqueMsg);
+
+  // Move the button away
+  moveNoButton();
+}
+
+// Works smoothly on desktop (mouse hover) AND mobile (tap)
+noBtn.addEventListener("pointerenter", e => {
+  if(e.pointerType === "mouse" || e.pointerType === "pen"){
+    triggerNoResponse();
+  }
+});
+
+noBtn.addEventListener("click", e => {
+  e.preventDefault();
+  triggerNoResponse();
+});
+
+
+/* YES BUTTON */
+
+yesBtn.addEventListener("click", () => {
+  const letter = document.getElementById("letterScreen");
+  letter.classList.add("fade-out");
+
+  setTimeout(() => {
+    letter.classList.add("hidden");
+    const yesScreen = document.getElementById("yesScreen");
+    yesScreen.classList.remove("hidden");
+    window.scrollTo({top: 0, behavior: "instant"});
+    celebration();
+  }, 420);
+});
+
+
+/* CELEBRATION */
+
+function celebration(){
+  const emojis = ["💗","💖","💕","💘","🌸","✨","🥹","🦋","🌷"];
+  const spread = Math.min(window.innerWidth * 0.9, 520);
+
+  for(let i = 0; i < 55; i++){
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+    p.style.left = "50%";
+    p.style.top = "42%";
+    p.style.setProperty("--x", (Math.random() * spread - spread / 2) + "px");
+    p.style.setProperty("--y", (Math.random() * 520 - 280) + "px");
+    p.style.animationDelay = (Math.random() * 0.35) + "s";
+
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2300);
+  }
+}
+
+
+/* DATE PICKER */
+
+const dateInput = document.getElementById("dateInput");
+
+function localDate(d){
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+dateInput.min = localDate(new Date());
+
+document.getElementById("confirmDate").addEventListener("click", () => {
+  const value = dateInput.value;
+  const dateHint = document.getElementById("dateHint");
+
+  if(!value){
+    dateHint.textContent = "Please choose a date first! 🥺💗";
+    return;
+  }
+
+  const [year, month, day] = value.split("-").map(Number);
+  const selected = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if(selected < today){
+    dateHint.textContent = "Let's choose today or a future date! 🌸";
+    return;
+  }
+
+  const formatted = selected.toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  document.getElementById("chosenDate").textContent =
+    "Our chosen date: " + formatted + " 🌷☕";
+
+  document.getElementById("dateBox").classList.add("hidden");
+  document.getElementById("finalMessage").classList.remove("hidden");
+
+  celebration();
+
+  setTimeout(() => {
+    document.getElementById("finalMessage").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 250);
+});
+
+</script>
+</body>
+</html>
